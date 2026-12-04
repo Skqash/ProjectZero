@@ -156,8 +156,13 @@
     <nav class="sidebar-nav">
         <div class="nav-section">Main</div>
         <a href="{{ route('dashboard') }}" class="nav-link {{ request()->routeIs('dashboard') ? 'active' : '' }}">
-            <span class="nav-icon">📊</span> Dashboard
+            <span class="nav-icon">🏠</span> Dashboard
         </a>
+        @if(auth()->user()->isManager())
+        <a href="{{ route('analytics') }}" class="nav-link {{ request()->routeIs('analytics') ? 'active' : '' }}">
+            <span class="nav-icon">📊</span> Analytics
+        </a>
+        @endif
 
         <div class="nav-section">Sales</div>
         <a href="#" class="nav-link"><span class="nav-icon">🛒</span> POS</a>
@@ -165,23 +170,36 @@
         <a href="#" class="nav-link"><span class="nav-icon">↩️</span> Refunds</a>
 
         <div class="nav-section">Inventory</div>
-        <a href="#" class="nav-link"><span class="nav-icon">📦</span> Products</a>
-        <a href="#" class="nav-link"><span class="nav-icon">🏷️</span> Categories</a>
+        <a href="{{ route('products.index') }}" class="nav-link {{ request()->routeIs('products.*') ? 'active' : '' }}">
+            <span class="nav-icon">📦</span> Products
+        </a>
         <a href="#" class="nav-link"><span class="nav-icon">🏭</span> Stock Levels</a>
         <a href="#" class="nav-link"><span class="nav-icon">🚚</span> Transfers</a>
         <a href="#" class="nav-link"><span class="nav-icon">🛍️</span> Purchase Orders</a>
 
         <div class="nav-section">Customers</div>
-        <a href="#" class="nav-link"><span class="nav-icon">👥</span> Customers</a>
-        <a href="#" class="nav-link"><span class="nav-icon">💰</span> Loans</a>
-        <a href="#" class="nav-link"><span class="nav-icon">📡</span> Subscribers</a>
+        <a href="{{ route('customers.index') }}" class="nav-link {{ request()->routeIs('customers.*') ? 'active' : '' }}">
+            <span class="nav-icon">👥</span> Customers
+        </a>
+        <a href="{{ route('loans.index') }}" class="nav-link {{ request()->routeIs('loans.*') ? 'active' : '' }}">
+            <span class="nav-icon">💰</span> Loans
+        </a>
+        <a href="{{ route('subscribers.index') }}" class="nav-link {{ request()->routeIs('subscribers.*') ? 'active' : '' }}">
+            <span class="nav-icon">📡</span> Subscribers
+        </a>
 
         <div class="nav-section">Services</div>
-        <a href="#" class="nav-link"><span class="nav-icon">🔧</span> Repair Jobs</a>
+        <a href="{{ route('repairs.index') }}" class="nav-link {{ request()->routeIs('repairs.*') ? 'active' : '' }}">
+            <span class="nav-icon">🔧</span> Repair Jobs
+        </a>
 
         <div class="nav-section">Admin</div>
         <a href="#" class="nav-link"><span class="nav-icon">📈</span> Reports</a>
-        <a href="#" class="nav-link"><span class="nav-icon">👤</span> Users</a>
+        @if(auth()->user()->isManager())
+        <a href="{{ route('users.index') }}" class="nav-link {{ request()->routeIs('users.*') ? 'active' : '' }}">
+            <span class="nav-icon">👤</span> Users
+        </a>
+        @endif
         <a href="#" class="nav-link"><span class="nav-icon">⚙️</span> Settings</a>
     </nav>
 

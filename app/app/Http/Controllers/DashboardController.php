@@ -11,31 +11,20 @@ class DashboardController extends Controller
     {
         $user = Auth::user();
 
+        // Admin and Manager go straight to analytics
+        if ($user->isManager()) {
+            return redirect()->route('analytics');
+        }
+
+        // Cashier dashboard
+        $today = now()->startOfDay();
         $stats = [
-            'sales_today'      => DB::table('sales')
-                ->where('status', 'completed')
-                ->whereDate('created_at', today())
-                ->count(),
-            'revenue_today'    => DB::table('sales')
-                ->where('status', 'completed')
-                ->whereDate('created_at', today())
-                ->sum('total_amount'),
-            'low_stock'        => DB::table('stock_levels')
-                ->join('products', 'stock_levels.product_id', '=', 'products.id')
-                ->whereRaw('stock_levels.quantity <= products.reorder_level')
-                ->where('products.reorder_level', '>', 0)
-                ->count(),
-            'pending_repairs'  => DB::table('repair_jobs')
-                ->whereNotIn('status', ['released', 'cancelled'])
-                ->count(),
-            'active_loans'     => DB::table('loans')
-                ->where('status', 'active')
-                ->count(),
-            'active_subscribers' => DB::table('internet_subscribers')
-                ->where('status', 'active')
-                ->count(),
+            'sales_today'   => DB::table('sales')->where('status','completed')->whereDate('created_at',today())->where('cashier_id',$user->id)->count(),
+            'revenue_today' => DB::table('sales')->where('status','completed')->whereDate('created_at',today())->where('cashier_id',$user->id)->sum('total_amount'),
+            'pending_repairs' => DB::table('repair_jobs')->whereNotIn('status',['released','cancelled'])->count(),
+            'low_stock'     => DB::table('stock_levels')->join('products','stock_levels.product_id','=','products.id')->whereRaw('stock_levels.quantity <= products.reorder_level')->where('products.reorder_level','>',0)->count(),
         ];
 
-        return view('dashboard', compact('stats', 'user'));
+        return view('dashboard', compact('stats','user'));
     }
 }

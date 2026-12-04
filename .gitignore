@@ -1,0 +1,18 @@
+# Laravel
+app/vendor/
+app/node_modules/
+app/.env
+app/.env.backup
+app/storage/logs/*.log
+app/storage/framework/cache/
+app/storage/framework/sessions/
+app/storage/framework/views/
+app/bootstrap/cache/
+app/database/database.sqlite
+app/public/hot
+app/public/storage
+
+# System
+.DS_Store
+Thumbs.db
+*.log
